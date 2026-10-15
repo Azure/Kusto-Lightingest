@@ -771,7 +771,7 @@ namespace LightIngest
             {
                 EnableStorageUserAuthIfNeeded(ref sourcePath, out var authProvider);
                 IPersistentStorageContainer container = m_persistentStorageFactory.CreateContainerRef(sourcePath, credentialsProvider: authProvider);
-                m_logger.LogVerbose($"ListFiles: enumerating files under container '{sourcePath.SplitFirst(";").SplitFirst("?")}' with prefix '{sourceVirtualDirectory}'");
+                m_logger.LogVerbose($"ListFiles: enumerating files under container '{SecretiveUri.SafeFastObfuscateUri(sourcePath)}' with prefix '{sourceVirtualDirectory}'");
 
                 if (filesToTake >= 0 && filesToTake <= Interlocked.Read(ref m_objectsAccepted))
                 {
