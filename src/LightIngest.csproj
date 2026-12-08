@@ -1,5 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
+        <PlatformTarget>$(KAZZLE_TARGET_CPU)</PlatformTarget>
+    </PropertyGroup>
+    <PropertyGroup>
         <KustoProps Condition="Exists('..\..\Directory.Build.props')">true</KustoProps>
         <OutputType>Exe</OutputType>
     </PropertyGroup>
